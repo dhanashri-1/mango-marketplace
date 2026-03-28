@@ -1,0 +1,21 @@
+packages:
+  "framer-motion": "For beautiful page transitions and micro-interactions"
+  "date-fns": "For elegant date formatting in reviews and admin panel"
+  "react-hook-form": "For robust form state management"
+  "@hookform/resolvers": "For zod schema validation with react-hook-form"
+
+images:
+  - path: "artifacts/mango-store/public/images/hero-bg.png"
+    description: "Vibrant realistic photo of ripe alphonso mangoes with green leaves in a rustic basket, warm golden hour sunlight, lush tropical feel"
+    aspect_ratio: "16:9"
+  - path: "artifacts/mango-store/public/images/aamba-poli.png"
+    description: "Traditional Indian aamba poli (mango leather) stacked neatly on a rustic wooden board, warm lighting"
+    aspect_ratio: "4:3"
+  - path: "artifacts/mango-store/public/images/mango-box.png"
+    description: "Premium cardboard box filled with ripe yellow-orange alphonso mangoes nestled in straw packing"
+    aspect_ratio: "4:3"
+
+notes:
+  - "Assuming shadcn/ui components are available in @/components/ui/ based on the directory structure."
+  - "Admin uses simple sessionStorage for authentication with a hardcoded password 'mango123'."
+  - "Cart state is persisted in localStorage."
