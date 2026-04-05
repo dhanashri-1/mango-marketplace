@@ -54,7 +54,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <Button 
               variant="outline" 
               className="hidden sm:flex border-primary text-primary hover:bg-primary hover:text-white rounded-full transition-all"
-              onClick={() => window.open('https://wa.me/919876543210', '_blank')}
+onClick={() => window.open('https://wa.me/917208665867', '_blank')}
             >
               <MessageCircle className="w-4 h-4 mr-2" />
               Chat
@@ -107,13 +107,13 @@ export function Layout({ children }: { children: ReactNode }) {
           <div>
             <h4 className="font-display font-bold mb-4 text-lg">Contact</h4>
             <div className="flex flex-col gap-3 text-background/70 text-sm">
-              <div className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-primary" />
-                <p>123 Mango Orchard Road,<br/>Ratnagiri, Maharashtra 415612</p>
-              </div>
+            <div className="flex items-start gap-2">
+              <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-primary" />
+              <p>Nana Rode Farm, Raipatan, Ratnagiri</p>
+            </div>
               <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-primary" />
-                <p>+91 98765 43210</p>
+              <Phone className="w-4 h-4 text-primary" />
+              <p>+91 7208665867</p>
               </div>
             </div>
           </div>
@@ -121,8 +121,8 @@ export function Layout({ children }: { children: ReactNode }) {
           <div>
             <h4 className="font-display font-bold mb-4 text-lg">Follow Us</h4>
             <Button 
-              className="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white"
-              onClick={() => window.open('https://wa.me/919876543210', '_blank')}
+className="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white"
+              onClick={() => window.open('https://wa.me/917208665867', '_blank')}
             >
               <MessageCircle className="w-5 h-5 mr-2" />
               WhatsApp Us
@@ -137,8 +137,8 @@ export function Layout({ children }: { children: ReactNode }) {
       </footer>
 
       {/* Floating WhatsApp Button */}
-      <button 
-        onClick={() => window.open('https://wa.me/919876543210', '_blank')}
+        <button 
+        onClick={() => window.open('https://wa.me/917208665867', '_blank')}
         className="fixed bottom-6 right-6 w-14 h-14 bg-[#25D366] text-white rounded-full shadow-xl shadow-black/10 flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-40"
         aria-label="Chat on WhatsApp"
       >

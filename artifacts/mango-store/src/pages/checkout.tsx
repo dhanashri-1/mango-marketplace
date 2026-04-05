@@ -74,9 +74,10 @@ export function Checkout() {
             <Button size="lg" className="rounded-full h-12 px-8" asChild>
               <Link href="/products">Continue Shopping</Link>
             </Button>
-            <Button size="lg" variant="outline" className="rounded-full h-12 px-8 border-[#25D366] text-[#25D366] hover:bg-[#25D366] hover:text-white" onClick={() => window.open('https://wa.me/919876543210', '_blank')}>
+            <Button size="lg" variant="outline" className="rounded-full h-12 px-8 border-[#25D366] text-[#25D366] hover:bg-[#25D366] hover:text-white" onClick={() => window.open('https://wa.me/917208665867', '_blank')}>
               Message us on WhatsApp
             </Button>
+
           </div>
         </div>
       </Layout>

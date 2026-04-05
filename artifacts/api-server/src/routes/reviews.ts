@@ -4,9 +4,14 @@ import { eq } from "drizzle-orm";
 
 const router: IRouter = Router();
 
-router.get("/reviews", async (req, res) => {
+// GET approved reviews
+router.get("/", async (req, res) => {
   try {
-    const reviews = await db.select().from(reviewsTable).where(eq(reviewsTable.approved, true));
+    const reviews = await db
+      .select()
+      .from(reviewsTable)
+      .where(eq(reviewsTable.approved, true));
+
     res.json(reviews);
   } catch (err) {
     req.log.error({ err }, "Failed to list reviews");
@@ -14,7 +19,8 @@ router.get("/reviews", async (req, res) => {
   }
 });
 
-router.get("/reviews/all", async (req, res) => {
+// GET all reviews (admin)
+router.get("/all", async (req, res) => {
   try {
     const reviews = await db.select().from(reviewsTable);
     res.json(reviews);
@@ -24,15 +30,14 @@ router.get("/reviews/all", async (req, res) => {
   }
 });
 
-router.post("/reviews", async (req, res) => {
+// CREATE review
+router.post("/", async (req, res) => {
   try {
-    const { customerName, rating, comment } = req.body;
-    const [review] = await db.insert(reviewsTable).values({
-      customerName,
-      rating: Number(rating),
-      comment,
-      approved: false,
-    }).returning();
+    const [review] = await db
+      .insert(reviewsTable)
+      .values(req.body)
+      .returning();
+
     res.status(201).json(review);
   } catch (err) {
     req.log.error({ err }, "Failed to create review");
@@ -40,14 +45,28 @@ router.post("/reviews", async (req, res) => {
   }
 });
 
-router.put("/reviews/:id/approve", async (req, res) => {
+// APPROVE review
+router.put("/:id/approve", async (req, res) => {
   try {
-    const id = parseInt(req.params.id, 10);
-    const [review] = await db.update(reviewsTable).set({ approved: true }).where(eq(reviewsTable.id, id)).returning();
-    if (!review) {
-      res.status(404).json({ error: "Review not found" });
-      return;
+    const idStr = req.params.id;
+    if (!idStr) {
+      return res.status(400).json({ error: "Review ID required" });
     }
+    const id = Number(idStr);
+    if (isNaN(id) || id <= 0) {
+      return res.status(400).json({ error: "Invalid review ID" });
+    }
+
+    const [review] = await db
+      .update(reviewsTable)
+      .set({ approved: true })
+      .where(eq(reviewsTable.id, id))
+      .returning();
+
+    if (!review) {
+      return res.status(404).json({ error: "Review not found" });
+    }
+
     res.json(review);
   } catch (err) {
     req.log.error({ err }, "Failed to approve review");
@@ -55,14 +74,24 @@ router.put("/reviews/:id/approve", async (req, res) => {
   }
 });
 
-router.delete("/reviews/:id", async (req, res) => {
+// DELETE review
+router.delete("/:id", async (req, res) => {
   try {
-    const id = parseInt(req.params.id, 10);
+    const idStr = req.params.id;
+    if (!idStr) {
+      return res.status(400).json({ error: "Review ID required" });
+    }
+    const id = Number(idStr);
+    if (isNaN(id) || id <= 0) {
+      return res.status(400).json({ error: "Invalid review ID" });
+    }
+
     await db.delete(reviewsTable).where(eq(reviewsTable.id, id));
-    res.status(204).end();
+
+    return res.status(204).end();
   } catch (err) {
     req.log.error({ err }, "Failed to delete review");
-    res.status(500).json({ error: "Internal server error" });
+    return res.status(500).json({ error: "Internal server error" });
   }
 });
 

@@ -20,7 +20,9 @@ const reviewSchema = z.object({
 type ReviewFormValues = z.infer<typeof reviewSchema>;
 
 export function Reviews() {
-  const { data: reviews = [], isLoading, refetch } = useListReviews();
+  const { data: reviewsData = [], isLoading, refetch } = useListReviews();
+  const reviews = Array.isArray(reviewsData) ? reviewsData : [];
+
   const createReview = useCreateReview();
   const [isSuccess, setIsSuccess] = useState(false);
   const [hoverRating, setHoverRating] = useState(0);

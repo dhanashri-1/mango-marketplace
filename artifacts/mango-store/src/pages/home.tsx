@@ -7,10 +7,13 @@ import { ArrowRight, Star, Leaf, Heart, ShieldCheck, MessageCircle } from "lucid
 import { motion } from "framer-motion";
 
 export function Home() {
-  const { data: products = [], isLoading: loadingProducts } = useListProducts();
-  const { data: reviews = [] } = useListReviews();
+  const { data: productsData = [], isLoading: loadingProducts } = useListProducts();
+  const { data: reviewsData = [] } = useListReviews();
 
+  const products = Array.isArray(productsData) ? productsData : [];
+  const reviews = Array.isArray(reviewsData) ? reviewsData : [];
   const featuredProducts = products.filter(p => p.featured).slice(0, 3);
+
   // Fallback to latest 3 if no featured
   const displayProducts = featuredProducts.length > 0 ? featuredProducts : products.slice(0, 3);
 
@@ -41,7 +44,7 @@ export function Home() {
               <Button asChild size="lg" className="h-14 px-8 text-lg rounded-full shadow-xl shadow-primary/20">
                 <Link href="/products">Shop Now <ArrowRight className="ml-2 w-5 h-5" /></Link>
               </Button>
-              <Button variant="outline" size="lg" className="h-14 px-8 text-lg rounded-full border-2" onClick={() => window.open('https://wa.me/919876543210', '_blank')}>
+              <Button variant="outline" size="lg" className="h-14 px-8 text-lg rounded-full border-2" onClick={() => window.open('https://wa.me/917208665867', '_blank')}>
                 <MessageCircle className="w-5 h-5 mr-2 text-[#25D366]" /> Order via WhatsApp
               </Button>
             </div>
@@ -176,7 +179,7 @@ export function Home() {
                       <Star key={i} className={`w-5 h-5 ${i < review.rating ? 'fill-current' : 'text-muted-foreground/30'}`} />
                     ))}
                   </div>
-                  <p className="text-foreground text-lg mb-6 relative z-10 line-clamp-4">"{review.comment}"</p>
+                  <p className="text-foreground text-lg mb-6 relative z-10 line-clamp-4">" {review.comment}"</p>
                   <p className="font-display font-bold text-foreground">{review.customerName}</p>
                 </div>
               ))}
@@ -191,3 +194,4 @@ export function Home() {
     </Layout>
   );
 }
+

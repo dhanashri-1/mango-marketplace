@@ -31,8 +31,8 @@ export function Contact() {
                   <MapPin className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-lg">Farm Address</h4>
-                  <p className="text-muted-foreground">123 Mango Orchard Road,<br/>Ratnagiri, Maharashtra 415612, India</p>
+                <h4 className="font-bold text-lg">Farm Address</h4>
+                <p className="text-muted-foreground">[Nana Rode Farm, Raipatan,Ratnagiri ]</p>
                 </div>
               </div>
 
@@ -41,9 +41,8 @@ export function Contact() {
                   <Phone className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-lg">Phone Number</h4>
-                  <p className="text-muted-foreground">+91 98765 43210</p>
-                  <p className="text-muted-foreground">+91 87654 32109</p>
+                <h4 className="font-bold text-lg">Phone Number</h4>
+                <p className="text-muted-foreground">[+91 7208665867]</p>
                 </div>
               </div>
 
@@ -61,9 +60,10 @@ export function Contact() {
             <div className="bg-secondary/30 p-8 rounded-2xl border border-border">
               <h4 className="font-bold text-xl mb-4">Instant Support</h4>
               <p className="text-muted-foreground mb-6">Need help with an order? Message us on WhatsApp and our team will assist you immediately.</p>
-              <Button size="lg" className="w-full sm:w-auto bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-full" onClick={() => window.open('https://wa.me/919876543210', '_blank')}>
+<Button size="lg" className="w-full sm:w-auto bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-full" onClick={() => window.open('https://wa.me/917208665867', '_blank')}>
                 <MessageCircle className="w-5 h-5 mr-2" /> Chat on WhatsApp
               </Button>
+
             </div>
           </div>
 

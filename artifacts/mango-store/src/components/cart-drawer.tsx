@@ -23,8 +23,9 @@ export function CartDrawer() {
     });
     text += `\nTotal Amount: ₹${totalAmount}\n\nPlease let me know the next steps!`;
     
-    window.open(`https://wa.me/919876543210?text=${encodeURIComponent(text)}`, '_blank');
+    window.open(`https://wa.me/917208665867?text=${encodeURIComponent(text)}`, '_blank');
   };
+
 
   return (
     <Sheet open={isCartOpen} onOpenChange={setIsCartOpen}>

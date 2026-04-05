@@ -10,7 +10,9 @@ export function Products() {
   const [category, setCategory] = useState<string>("all");
   const [search, setSearch] = useState("");
   
-  const { data: products = [], isLoading } = useListProducts();
+  const { data: productsData = [], isLoading } = useListProducts();
+  const products = Array.isArray(productsData) ? productsData : [];
+
 
   const filteredProducts = products.filter(p => {
     const matchCat = category === "all" || p.category === category;
@@ -37,10 +39,10 @@ export function Products() {
               <TabsTrigger value="all" className="rounded-lg px-6 py-2.5 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                 All Products
               </TabsTrigger>
-              <TabsTrigger value="mango" className="rounded-lg px-6 py-2.5 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+              <TabsTrigger value="Fresh Mangoes" className="rounded-lg px-6 py-2.5 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                 Fresh Mangoes
               </TabsTrigger>
-              <TabsTrigger value="aamba-poli" className="rounded-lg px-6 py-2.5 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+              <TabsTrigger value="Aamba Poli" className="rounded-lg px-6 py-2.5 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                 Aamba Poli
               </TabsTrigger>
             </TabsList>

@@ -6,9 +6,10 @@ import reviewsRouter from "./reviews";
 
 const router: IRouter = Router();
 
-router.use(healthRouter);
-router.use(productsRouter);
-router.use(ordersRouter);
-router.use(reviewsRouter);
+// ✅ ALWAYS put specific routes FIRST
+router.use("/health", healthRouter);
+router.use("/products", productsRouter);
+router.use("/orders", ordersRouter);
+router.use("/reviews", reviewsRouter);
 
 export default router;
